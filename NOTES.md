@@ -30,3 +30,13 @@ DONE and deployed.
 - Product page photo cards are re-renders of the model, not photography.
 - Animation timings matched by eye.
 - Small abstract chevron mark on the black heel panel of the sample model remains.
+
+## Follow-up (Dec 30, later)
+- Sample chevron on the black heel tab lived in three maps: each variant's
+  diffuse, the normal map and the ORM (occlusion/roughness/metalness). All three
+  cleaned offline: public/models/shoe-diffuse-*-clean.jpg, shoe-normal-clean.jpg,
+  shoe-orm-clean.jpg; loaded in src/lib/ShoeModel.jsx. GLB untouched.
+- Mobile hero: the meta column (colourway, price, CTA, chips) is lifted clear of
+  the big word below 640px (bottom-[112px] sm:bottom-[18px] in StoreView.jsx).
+  The reference clip is a desktop recording only; no mobile framing exists.
+- Redeployed (deploy key re-added then deleted again). Live build index-BGJUhK9b.js.
