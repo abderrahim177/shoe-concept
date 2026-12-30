@@ -8,7 +8,7 @@ import * as THREE from 'three'
 // The stock normal map has the sample model's "IIIFOAM" word moulded into the
 // midsole. We load a copy with that area of the sole filled with the surrounding
 // pebble detail, so no third-party branding appears on the product.
-const CLEAN_NORMAL = '/models/shoe-normal-clean.jpg'
+const CLEAN_NORMAL = import.meta.env.BASE_URL + 'models/shoe-normal-clean.jpg'
 
 let cleanNormal = null
 function getCleanNormal() {
@@ -22,7 +22,7 @@ function getCleanNormal() {
 }
 
 export function useVariantObject(variant, tint) {
-  const { scene, parser } = useGLTF('/models/shoe.glb')
+  const { scene, parser } = useGLTF(import.meta.env.BASE_URL + 'models/shoe.glb')
   const [obj, setObj] = useState(null)
   useEffect(() => {
     let alive = true
