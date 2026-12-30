@@ -1,5 +1,5 @@
 import { PRODUCTS } from '../data/products.js'
-import { SWATCH } from '../data/products.js'
+import { SWATCH, PALETTE } from '../data/products.js'
 
 export default function ProductView({ index, p, onSize, onAdd, onSave, saved, size }) {
   const cur = PRODUCTS[index]
@@ -24,16 +24,16 @@ export default function ProductView({ index, p, onSize, onAdd, onSave, saved, si
           <span className="opacity-80">{cur.colorway}</span>
         </div>
         <div className="flex items-center gap-2">
-          {[0, 1, 2].map((i) => {
-            const [a, b] = SWATCH[cur.id]
-            const active = i === 1
+          {(PALETTE[cur.id] || [cur.id, cur.id, cur.id]).map((pid) => {
+            const [a, b] = SWATCH[pid]
+            const active = pid === cur.id
             return (
-              <span key={i} className="grid place-items-center rounded-full" style={{ width: 34, height: 34 }}>
+              <span key={pid} className="grid place-items-center rounded-full" style={{ width: 34, height: 34 }}>
                 <span
                   className="block rounded-full"
                   style={{
                     width: 24, height: 24,
-                    background: `linear-gradient(135deg, ${i === 0 ? '#f4f4f2' : a} 0 50%, ${i === 2 ? b : b} 50% 100%)`,
+                    background: `linear-gradient(135deg, ${a} 0 50%, ${b} 50% 100%)`,
                     boxShadow: active ? '0 0 0 2px currentColor' : 'inset 0 0 0 1px rgba(0,0,0,.18)',
                   }}
                 />

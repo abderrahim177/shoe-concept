@@ -69,6 +69,7 @@ export default function App() {
       <div style={{ position: 'fixed', inset: 0 }}>
         <Stage
           index={Number(qs.get('i') ?? 0)}
+          override={qs.get('v') || qs.get('t') ? { variant: qs.get('v') || undefined, tint: qs.get('t') || undefined } : undefined}
           view="render"
           scrollRef={{ current: 0 }}
           dragRef={fixed}

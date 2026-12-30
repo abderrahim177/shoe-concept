@@ -11,7 +11,7 @@ export const PRODUCTS = [
     bgBottom: '#bfc5cd',
     dark: false,
     variant: 'beach',
-    tint: null,
+    tint: '#e4432a',
     tagline: 'Road runner',
     blurb: 'Fluted foam for daily miles.',
     spec: {
@@ -35,7 +35,7 @@ export const PRODUCTS = [
     bgBottom: '#c8de78',
     dark: false,
     variant: 'street',
-    tint: '#9ad61f',
+    tint: '#a6e024',
     tagline: 'Trail hauler',
     blurb: 'Grip that holds on loose ground.',
     spec: {
@@ -59,7 +59,7 @@ export const PRODUCTS = [
     bgBottom: '#e0806a',
     dark: false,
     variant: 'beach',
-    tint: '#dd4a2a',
+    tint: '#f0714a',
     tagline: 'Daily trainer',
     blurb: 'Balanced foam for long days.',
     spec: {
@@ -107,7 +107,7 @@ export const PRODUCTS = [
     bgBottom: '#c8dce4',
     dark: false,
     variant: 'beach',
-    tint: '#8fcbe8',
+    tint: '#8fd0ea',
     tagline: 'Road runner',
     blurb: 'Fluted foam for daily miles.',
     spec: {
@@ -130,8 +130,8 @@ export const PRODUCTS = [
     bgTop: '#c2ab84',
     bgBottom: '#d2bd98',
     dark: false,
-    variant: 'street',
-    tint: '#b99a5e',
+    variant: 'beach',
+    tint: '#c9a86a',
     tagline: 'Trail hauler',
     blurb: 'Grip that holds on loose ground.',
     spec: {
@@ -156,4 +156,15 @@ export const SWATCH = {
   'drift-night': ['#1b1d2c', '#4f5ce8'],
   'drift-frost': ['#f4f6f7', '#8fd0ea'],
   'halo-dune': ['#c9a86a', '#3c3a2c'],
+}
+
+// Colourways shown as the three chips on the product page: [other, own, other].
+// The middle one is the product itself and is the one the shoe renders.
+export const PALETTE = {
+  'drift-signal': ['drift-frost', 'drift-signal', 'drift-night'],
+  'halo-volt': ['halo-dune', 'halo-volt', 'drift-night'],
+  'strata-ember': ['drift-signal', 'strata-ember', 'drift-frost'],
+  'drift-night': ['drift-frost', 'drift-night', 'halo-volt'],
+  'drift-frost': ['drift-night', 'drift-frost', 'drift-signal'],
+  'halo-dune': ['halo-volt', 'halo-dune', 'strata-ember'],
 }

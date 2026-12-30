@@ -4,14 +4,15 @@ import { Suspense } from 'react'
 import Shoe from './Shoe.jsx'
 import { PRODUCTS } from '../data/products.js'
 
-function Rig({ index, view, scrollRef, dragRef, layer = 'main', renderOpts }) {
+function Rig({ index, view, scrollRef, dragRef, layer = 'main', renderOpts, override }) {
   const { viewport } = useThree()
   const aspect = viewport.width / viewport.height
   const wide = aspect > 1
   // world units available across the viewport
   const unit = Math.min(1, viewport.width / 5.4)
 
-  const cur = PRODUCTS[index]
+  const base0 = PRODUCTS[index]
+  const cur = override ? { ...base0, variant: override.variant ?? base0.variant, tint: override.tint ?? base0.tint } : base0
   const prev = PRODUCTS[(index - 1 + PRODUCTS.length) % PRODUCTS.length]
   const next = PRODUCTS[(index + 1) % PRODUCTS.length]
 
@@ -42,7 +43,8 @@ function Rig({ index, view, scrollRef, dragRef, layer = 'main', renderOpts }) {
             variant={cur.variant}
             tint={cur.tint}
             target={centerTarget}
-            spin={render ? 0 : product ? 0.12 : 0.22}
+            spin={render || product ? 0 : 0.22}
+            home={view}
             dragRef={render ? renderOpts?.fixed : dragRef}
           />
         )}

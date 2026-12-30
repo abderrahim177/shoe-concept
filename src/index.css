@@ -15,6 +15,7 @@ body { font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; -we
 .stage-layer { position: absolute; inset: 0; }
 .stage-sides { filter: blur(7px) saturate(1.03); }
 @media (max-width: 767px) { .stage-sides { filter: blur(4px) saturate(1.03); } }
+@media (max-width: 639px) { .stage-sides { display: none; } }
 .stage-wrap canvas { display: block; width: 100% !important; height: 100% !important; }
 
 .scroll-area { position: relative; z-index: 20; height: 100%; overflow-y: auto; overflow-x: hidden; }
@@ -44,7 +45,7 @@ body { font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; -we
   line-height: 0.84;
 }
 
-.acc { display: grid; transition: grid-template-rows .28s ease; }
+.acc { overflow: hidden; transition: max-height .28s ease; }
 .acc > * { min-height: 0; }
 
 .thumb-card {

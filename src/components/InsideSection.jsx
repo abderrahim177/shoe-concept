@@ -45,7 +45,7 @@ export default function InsideSection({ index, onChooseSize, dark }) {
                 <span className="opacity-80">Parts</span>
                 <span className="text-[16px] font-semibold leading-none">{openParts ? '\u2212' : '+'}</span>
               </button>
-              <div className="acc" style={{ gridTemplateRows: openParts ? '1fr' : '0fr' }}>
+              <div className="acc" style={{ maxHeight: openParts ? 260 : 0 }}>
                 <ul className="overflow-hidden pb-3 text-[14px] font-semibold leading-[1.65]">
                   {cur.spec.parts.map((x) => <li key={x}>{x}</li>)}
                 </ul>
@@ -57,7 +57,7 @@ export default function InsideSection({ index, onChooseSize, dark }) {
                 <span className="opacity-80">Sizing</span>
                 <span className="text-[16px] font-semibold leading-none">{openSizing ? '\u2212' : '+'}</span>
               </button>
-              <div className="acc" style={{ gridTemplateRows: openSizing ? '1fr' : '0fr' }}>
+              <div className="acc" style={{ maxHeight: openSizing ? 160 : 0 }}>
                 <p className="overflow-hidden pb-3 text-[14px] opacity-80">{cur.spec.sizing}</p>
               </div>
             </div>

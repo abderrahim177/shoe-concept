@@ -10,6 +10,7 @@ export default function Shoe({
   target = { x: 0, y: 0, z: 0, scale: 1 },
   spin = 0,
   dragRef,
+  home,
   baseRotation = [0.16, 0.3, 0.02],
   opacity = 1,
 }) {
@@ -29,6 +30,10 @@ export default function Shoe({
     obj.scale.setScalar(1 / SHOE_LEN(size))
     setReady(true)
   }, [obj])
+
+  useEffect(() => {
+    yaw.current = baseRotation[1]
+  }, [home])
 
   useFrame((state, dt) => {
     if (!group.current || !inner.current) return
