@@ -18,7 +18,7 @@ export default function StoreView({ index, onSelect, onOpen, dark }) {
       </div>
 
       {/* right meta column */}
-      <div className={`absolute bottom-[18px] right-5 z-30 flex flex-col items-end gap-2 sm:right-7 ${tone}`}>
+      <div className={`absolute bottom-[112px] right-5 z-30 flex flex-col items-end gap-2 sm:bottom-[18px] sm:right-7 ${tone}`}>
         <div key={cur.id} className="meta-in flex flex-col items-end gap-1">
           <span className="text-[12.5px] font-semibold opacity-80">{cur.colorway}</span>
           <span className="text-[19px] font-bold leading-none">${cur.price}</span>

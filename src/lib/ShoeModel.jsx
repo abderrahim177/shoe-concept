@@ -5,20 +5,40 @@ import * as THREE from 'three'
 // The GLB carries KHR_materials_variants (midnight / beach / street). We swap the
 // material per primitive and optionally tint it to reach the store's colourways.
 //
-// The stock normal map has the sample model's "IIIFOAM" word moulded into the
-// midsole. We load a copy with that area of the sole filled with the surrounding
-// pebble detail, so no third-party branding appears on the product.
+// The sample model carries its own branding: the "IIIFOAM" word moulded into the
+// midsole (normal map) and a chevron mark on the black heel tab, which is baked
+// into the normal map, the occlusion/roughness/metalness map and each variant's
+// diffuse map. All three are cleaned offline and loaded in their place, so the
+// GLB itself stays untouched.
 const CLEAN_NORMAL = import.meta.env.BASE_URL + 'models/shoe-normal-clean.jpg'
+const CLEAN_ORM = import.meta.env.BASE_URL + 'models/shoe-orm-clean.jpg'
+const CLEAN_DIFFUSE = {
+  midnight: import.meta.env.BASE_URL + 'models/shoe-diffuse-midnight-clean.jpg',
+  beach: import.meta.env.BASE_URL + 'models/shoe-diffuse-beach-clean.jpg',
+  street: import.meta.env.BASE_URL + 'models/shoe-diffuse-street-clean.jpg',
+}
 
-let cleanNormal = null
-function getCleanNormal() {
-  if (!cleanNormal) {
-    cleanNormal = new THREE.TextureLoader().load(CLEAN_NORMAL)
-    cleanNormal.flipY = false
-    cleanNormal.wrapS = cleanNormal.wrapT = THREE.RepeatWrapping
-    cleanNormal.colorSpace = THREE.NoColorSpace
+const cache = new Map()
+function loadTexture(url, colorSpace) {
+  if (!cache.has(url)) {
+    const t = new THREE.TextureLoader().load(url)
+    t.flipY = false
+    t.wrapS = t.wrapT = THREE.RepeatWrapping
+    t.colorSpace = colorSpace
+    t.anisotropy = 8
+    cache.set(url, t)
   }
-  return cleanNormal
+  return cache.get(url)
+}
+function getCleanNormal() {
+  return loadTexture(CLEAN_NORMAL, THREE.NoColorSpace)
+}
+function getCleanOrm() {
+  return loadTexture(CLEAN_ORM, THREE.NoColorSpace)
+}
+function getCleanDiffuse(variant) {
+  const url = CLEAN_DIFFUSE[String(variant || '').toLowerCase()]
+  return url ? loadTexture(url, THREE.SRGBColorSpace) : null
 }
 
 export function useVariantObject(variant, tint) {
@@ -45,9 +65,15 @@ export function useVariantObject(variant, tint) {
           const mat = await parser.getDependency('material', mapping.material)
           mesh.material = mat.clone()
           if (tint) mesh.material.color = new THREE.Color(tint)
+          const diffuse = getCleanDiffuse(variant)
+          if (diffuse) mesh.material.map = diffuse
         }
         if (mesh.material) {
           mesh.material.normalMap = getCleanNormal()
+          const orm = getCleanOrm()
+          mesh.material.aoMap = orm
+          mesh.material.roughnessMap = orm
+          mesh.material.metalnessMap = orm
           mesh.material.needsUpdate = true
         }
         mesh.castShadow = true
