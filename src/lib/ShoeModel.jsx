@@ -4,6 +4,23 @@ import * as THREE from 'three'
 
 // The GLB carries KHR_materials_variants (midnight / beach / street). We swap the
 // material per primitive and optionally tint it to reach the store's colourways.
+//
+// The stock normal map has the sample model's "IIIFOAM" word moulded into the
+// midsole. We load a copy with that area of the sole filled with the surrounding
+// pebble detail, so no third-party branding appears on the product.
+const CLEAN_NORMAL = '/models/shoe-normal-clean.jpg'
+
+let cleanNormal = null
+function getCleanNormal() {
+  if (!cleanNormal) {
+    cleanNormal = new THREE.TextureLoader().load(CLEAN_NORMAL)
+    cleanNormal.flipY = false
+    cleanNormal.wrapS = cleanNormal.wrapT = THREE.RepeatWrapping
+    cleanNormal.colorSpace = THREE.NoColorSpace
+  }
+  return cleanNormal
+}
+
 export function useVariantObject(variant, tint) {
   const { scene, parser } = useGLTF('/models/shoe.glb')
   const [obj, setObj] = useState(null)
@@ -28,6 +45,10 @@ export function useVariantObject(variant, tint) {
           const mat = await parser.getDependency('material', mapping.material)
           mesh.material = mat.clone()
           if (tint) mesh.material.color = new THREE.Color(tint)
+        }
+        if (mesh.material) {
+          mesh.material.normalMap = getCleanNormal()
+          mesh.material.needsUpdate = true
         }
         mesh.castShadow = true
         mesh.receiveShadow = true
