@@ -1,0 +1,8 @@
+node_modules
+dist
+*.log
+shot.mjs
+shots.mjs
+m.mjs
+one.mjs
+render-cards.mjs

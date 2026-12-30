@@ -1,0 +1,56 @@
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@import "tailwindcss";
+
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+
+.stage-wrap { position: fixed; inset: 0; z-index: 10; touch-action: none; }
+.stage { position: absolute; inset: 0; }
+.stage-layer { position: absolute; inset: 0; }
+.stage-sides { filter: blur(7px) saturate(1.03); }
+@media (max-width: 767px) { .stage-sides { filter: blur(4px) saturate(1.03); } }
+.stage-wrap canvas { display: block; width: 100% !important; height: 100% !important; }
+
+.scroll-area { position: relative; z-index: 20; height: 100%; overflow-y: auto; overflow-x: hidden; }
+
+:root { --name-size: clamp(64px, 17.2vw, 250px); --name-line: calc(var(--name-size) * 0.84); --dot: 26px; }
+@media (max-width: 767px) { :root { --name-size: 15.4vw; --dot: 20px; } }
+.name-mask { overflow: hidden; height: var(--name-line); }
+.name-track { transform: translateY(calc(var(--i, 0) * -1 * var(--name-line))); transition: transform .55s cubic-bezier(.22,1,.36,1); will-change: transform; }
+.name-line {
+  display: block;
+  height: var(--name-line);
+  font-size: var(--name-size);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.84;
+  padding-left: 0.012em;
+  white-space: nowrap;
+}
+
+.meta-in { animation: fadeUp .38s cubic-bezier(.22,1,.36,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.product-title {
+  font-size: clamp(58px, 7.6vw, 118px);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.84;
+}
+
+.acc { display: grid; transition: grid-template-rows .28s ease; }
+.acc > * { min-height: 0; }
+
+.thumb-card {
+  border-radius: 16px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(180deg, #dedddb 0%, #cfcecc 100%);
+}
+.thumb-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
