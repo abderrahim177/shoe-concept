@@ -77,6 +77,27 @@ export default function InsideSection({ index, onChooseSize, dark }) {
           V is a concept storefront: every shoe on this page is a real-time 3D model, not a photo.
           Drag any shoe to turn it. A demo page, built to show the idea.
         </p>
+        <p className="mt-4 max-w-[70ch] text-[12px] leading-[1.5] opacity-80">
+          3D model:{' '}
+          <a
+            href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            Materials Variants Shoe
+          </a>{' '}
+          &copy; 2021, Shopify.{' '}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/legalcode"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            Creative Commons Attribution 4.0 International
+          </a>
+          . Typeface: Inter, SIL Open Font License 1.1.
+        </p>
       </div>
     </section>
   )
